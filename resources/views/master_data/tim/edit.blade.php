@@ -1,7 +1,10 @@
 <x-component.sidebar>
     <div class="mb-8">
-        <a href="{{ route('master-data.tim.index') }}" class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-stone-500 transition hover:text-violet-700">← Kembali ke Data Tim</a>
-        <p class="mb-2 text-sm font-medium text-violet-700">Master Data</p>
+        <a href="{{ route('master-data.tim.index') }}" class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-stone-500 transition hover:text-emerald-700">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+            Kembali ke Data Tim
+        </a>
+        <p class="mb-2 text-sm font-medium text-emerald-700">Master Data</p>
         <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">Edit Tim</h1>
         <p class="mt-1 text-sm text-stone-500">Perbarui nama tim atau ruangan tempat tim bertugas.</p>
     </div>
@@ -11,18 +14,18 @@
             <h2 id="tim-form-title" class="text-lg font-semibold text-stone-900">Informasi Tim</h2>
             <p class="mt-1 text-sm text-stone-500">Kolom bertanda <span class="text-rose-600">*</span> wajib diisi.</p>
         </div>
-        <form method="POST" action="{{ route('master-data.tim.update', $tim) }}" class="space-y-6 px-5 py-6 sm:px-6">
+        <form method="POST" action="{{ route('master-data.tim.update', $tim) }}" data-confirm-action="edit" class="space-y-6 px-5 py-6 sm:px-6">
             @csrf
             @method('PUT')
             <div class="grid gap-5 sm:grid-cols-2">
                 <div>
                     <label for="nama_tim" class="mb-1.5 block text-sm font-medium text-stone-700">Nama Tim <span class="text-rose-600">*</span></label>
-                    <input id="nama_tim" name="nama_tim" type="text" value="{{ old('nama_tim', $tim->nama_tim) }}" required maxlength="255" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-100" aria-describedby="nama_tim-error">
+                    <input id="nama_tim" name="nama_tim" type="text" value="{{ old('nama_tim', $tim->nama_tim) }}" required maxlength="255" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" aria-describedby="nama_tim-error">
                     @error('nama_tim')<p id="nama_tim-error" class="mt-1.5 text-sm text-rose-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="ruangan_id" class="mb-1.5 block text-sm font-medium text-stone-700">Nama Ruangan <span class="text-rose-600">*</span></label>
-                    <select id="ruangan_id" name="ruangan_id" required @disabled($ruanganList->isEmpty()) class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-100 disabled:cursor-not-allowed disabled:bg-stone-100" aria-describedby="ruangan_id-error">
+                    <select id="ruangan_id" name="ruangan_id" required @disabled($ruanganList->isEmpty()) class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-stone-100" aria-describedby="ruangan_id-error">
                         <option value="">Pilih ruangan</option>
                         @foreach ($ruanganList as $ruangan)
                             <option value="{{ $ruangan->id }}" @selected((string) old('ruangan_id', $tim->ruangan_id) === (string) $ruangan->id)>{{ $ruangan->nama_ruangan }} ({{ $ruangan->kode_ruangan }})</option>
@@ -36,7 +39,7 @@
             </div>
             <div class="flex flex-col-reverse gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:justify-end">
                 <a href="{{ route('master-data.tim.index') }}" class="inline-flex justify-center rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-50">Batal</a>
-                <button type="submit" @disabled($ruanganList->isEmpty()) class="inline-flex justify-center rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-stone-400">Simpan Perubahan</button>
+                <button type="submit" @disabled($ruanganList->isEmpty()) class="inline-flex justify-center rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-stone-400">Simpan Perubahan</button>
             </div>
         </form>
     </section>
